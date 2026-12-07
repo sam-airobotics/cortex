@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="cura">
+
+  <joint name="fwr_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="Wheel_1"/>
+    <origin xyz="0.205 -0.1711 -0.0425" rpy="1.57079633 -0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <joint name="fwl_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="Wheel_2"/>
+    <origin xyz="0.205 0.1711 -0.0425" rpy="-1.57079633 -0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <joint name="bwr_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="Wheel_3"/>
+    <origin xyz="-0.205 -0.1711 -0.0425" rpy="1.57079633 -0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <joint name="bwl_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="Wheel_4"/>
+    <origin xyz="-0.205 0.1711 -0.04225" rpy="-1.57079633 -0 0"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <joint name="arm_base_rotation" type="revolute">
+    <parent link="base_link"/>
+    <child link="Shoulder_1"/>
+    <origin xyz="-0 -0 0.1538" rpy="3.14159265 -0 0"/>
+    <axis xyz="0 -0 1"/>
+    <limit effort="1000.0" lower="0.0" upper="0.0" velocity="0.0"/>
+  </joint>
+
+  <joint name="shoulder_joint" type="revolute">
+    <parent link="Shoulder_1"/>
+    <child link="Arm_1"/>
+    <origin xyz="-0 0.0306 -0.0625" rpy="1.57079633 3.14159265 -3.14159265"/>
+    <axis xyz="-0 0 1"/>
+    <limit effort="1000.0" lower="0.0" upper="0.0" velocity="0.0"/>
+  </joint>
+
+  <joint name="elbow_joint" type="revolute">
+    <parent link="Arm_1"/>
+    <child link="Forearm_1"/>
+    <origin xyz="-0 0.1375 -0.0306" rpy="0 -0 3.14159265"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="1000.0" lower="0.0" upper="0.0" velocity="0.0"/>
+  </joint>
+
+  <joint name="hmi_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="HMI_1"/>
+    <origin xyz="-0.225 -0 0.3955" rpy="0 -0 1.57079633"/>
+  </joint>
+
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link_1"/>
+    <origin xyz="0 -0 0" rpy="3.14159265 -0 3.14159265"/>
+  </joint>
+
+</robot>
