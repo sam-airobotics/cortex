@@ -45,7 +45,7 @@
       <collision name="Wheel_1_collision">
         <origin xyz="0 0 0.005" rpy="0 -0 0"/>
         <geometry>
-          <cylinder radius="0.055" length="0.025"/>
+          <sphere radius="0.055"/>
         </geometry>
       </collision>
     </link>
@@ -65,7 +65,7 @@
       <collision name="Wheel_2_collision">
         <origin xyz="0 0 0.005" rpy="0 -0 0"/>
         <geometry>
-          <cylinder radius="0.055" length="0.025"/>
+          <sphere radius="0.055"/>
         </geometry>
       </collision>
     </link>
@@ -85,7 +85,7 @@
       <collision name="Wheel_3_collision">
         <origin xyz="0 0 0.005" rpy="0 -0 0"/>
         <geometry>
-          <cylinder radius="0.055" length="0.025"/>
+          <sphere radius="0.055"/>
         </geometry>
       </collision>
     </link>
@@ -105,7 +105,7 @@
       <collision name="Wheel_4_collision">
         <origin xyz="0 0 0.005" rpy="0 -0 0"/>
         <geometry>
-          <cylinder radius="0.055" length="0.025"/>
+          <sphere radius="0.055"/>
         </geometry>
       </collision>
     </link>
@@ -214,26 +214,6 @@
       <hardware>
         <plugin>gz_ros2_control/GazeboSimSystem</plugin>
       </hardware>
-      <joint name="fwr_joint">
-        <command_interface name="position"/>
-        <state_interface name="position"/>
-        <state_interface name="velocity"/>
-      </joint>
-      <joint name="fwl_joint">
-        <command_interface name="position"/>
-        <state_interface name="position"/>
-        <state_interface name="velocity"/>
-      </joint>
-      <joint name="bwr_joint">
-        <command_interface name="position"/>
-        <state_interface name="position"/>
-        <state_interface name="velocity"/>
-      </joint>
-      <joint name="bwl_joint">
-        <command_interface name="position"/>
-        <state_interface name="position"/>
-        <state_interface name="velocity"/>
-      </joint>
       <joint name="arm_base_rotation">
         <command_interface name="position"/>
         <state_interface name="position"/>

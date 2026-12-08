@@ -43,7 +43,7 @@ Visualization Manager:
       Value: true
     - Alpha: 1
       Class: rviz_default_plugins/RobotModel
-      Collision Enabled: true
+      Collision Enabled: false
       Description File: ""
       Description Source: Topic
       Description Topic:
@@ -175,25 +175,25 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 1.655946969985962
+      Distance: 1.6470003128051758
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: 0.10655186325311661
-        Y: 0.1473373919725418
-        Z: 0.19482703506946564
+        X: 0.13571873307228088
+        Y: 0.13485777378082275
+        Z: 0.1679462343454361
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.21500036120414734
+      Pitch: 0.5149996280670166
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 5.3581695556640625
+      Yaw: 5.513154029846191
     Saved: ~
 Window Geometry:
   Displays:

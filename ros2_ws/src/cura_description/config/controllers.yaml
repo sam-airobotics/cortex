@@ -1,19 +1,14 @@
-# Generated ROS 2 controller configuration
 controller_manager:
   ros__parameters:
     update_rate: 100
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
-    joint_trajectory_controller:
+    arm_trajectory_controller:
       type: joint_trajectory_controller/JointTrajectoryController
 
-joint_trajectory_controller:
+arm_trajectory_controller:
   ros__parameters:
     joints:
-      - fwr_joint
-      - fwl_joint
-      - bwr_joint
-      - bwl_joint
       - arm_base_rotation
       - shoulder_joint
       - elbow_joint

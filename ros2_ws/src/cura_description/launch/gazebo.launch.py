@@ -63,9 +63,21 @@ def generate_launch_description():
         output="screen",
     )
 
+    bridge = Node(
+        package="ros_gz_bridge",
+        executable="parameter_bridge",
+        arguments=[
+            "--ros-args",
+            "-p",
+            f"config_file:={os.path.join(pkg_share, 'config', 'bridge_config.yaml')}",
+        ],
+        output="screen",
+    )
+
     return LaunchDescription([
         gz_resource_path,
         gazebo,
         rsp,
         spawn,
+        bridge,
     ])

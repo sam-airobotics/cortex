@@ -14,10 +14,10 @@ def generate_launch_description():
         arguments=["joint_state_broadcaster", "--param-file", config, "--controller-manager", "/controller_manager"],
         output="screen",
     )
-    trajectory = Node(
+    arm = Node(
         package="controller_manager",
         executable="spawner",
-        arguments=["joint_trajectory_controller", "--param-file", config, "--controller-manager", "/controller_manager"],
+        arguments=["arm_trajectory_controller", "--param-file", config, "--controller-manager", "/controller_manager"],
         output="screen",
     )
-    return LaunchDescription([joint_state, trajectory])
+    return LaunchDescription([joint_state, arm])
