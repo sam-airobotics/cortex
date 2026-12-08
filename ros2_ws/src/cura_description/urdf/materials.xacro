@@ -4,10 +4,10 @@
     <color rgba="1.000000 1.000000 1.000000 1.000000"/>
   </material>
   <material name="Paint - Enamel Glossy (Black)">
-    <color rgba="0.700000 0.700000 0.700000 1.000000"/>
+    <color rgba="0.0 0.0 0.0 1.000000"/>
   </material>
   <material name="Paint - Metallic (Black)">
-    <color rgba="0.700000 0.700000 0.700000 1.000000"/>
+    <color rgba="0.0 0.0 0.0 1.000000"/>
   </material>
   <material name="Paint - Metallic (Red)">
     <color rgba="0.700000 0.700000 0.700000 1.000000"/>

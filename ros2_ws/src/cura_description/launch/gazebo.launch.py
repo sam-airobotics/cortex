@@ -30,7 +30,7 @@ def generate_launch_description():
         arguments=["-topic", "robot_description", "-name", "cura", "-allow_renaming", "true"],
         output="screen",
     )
-    controllers = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(PathJoinSubstitution([share, "launch", "controllers.launch.py"]))
-    )
-    return LaunchDescription([gazebo, rsp, spawn, controllers])
+    # controllers = IncludeLaunchDescription(
+    #     PythonLaunchDescriptionSource(PathJoinSubstitution([share, "launch", "controllers.launch.py"]))
+    # )
+    return LaunchDescription([gazebo, rsp, spawn])

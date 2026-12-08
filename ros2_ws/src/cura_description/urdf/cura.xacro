@@ -23,9 +23,9 @@
         <material name="Paint - Metallic (Silver)"/>
       </visual>
       <collision name="base_link_collision">
-        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <origin xyz="0 0 0.045" rpy="0 0 0"/>
         <geometry>
-          <box size="0.4555 0.455 0.3422"/>
+          <box size="0.4555 0.31 0.21"/>
         </geometry>
       </collision>
     </link>
@@ -43,9 +43,9 @@
         <material name="Paint - Enamel Glossy (Black)"/>
       </visual>
       <collision name="Wheel_1_collision">
-        <origin xyz="0 0 0.005" rpy="-1.57079633 -0 0"/>
+        <origin xyz="0 0 0.005" rpy="0 -0 0"/>
         <geometry>
-          <cylinder radius="0.055" length="0.03"/>
+          <cylinder radius="0.055" length="0.025"/>
         </geometry>
       </collision>
     </link>
@@ -63,9 +63,9 @@
         <material name="Paint - Enamel Glossy (Black)"/>
       </visual>
       <collision name="Wheel_2_collision">
-        <origin xyz="0 0 0.005" rpy="-1.57079633 -0 0"/>
+        <origin xyz="0 0 0.005" rpy="0 -0 0"/>
         <geometry>
-          <cylinder radius="0.055" length="0.03"/>
+          <cylinder radius="0.055" length="0.025"/>
         </geometry>
       </collision>
     </link>
@@ -83,9 +83,9 @@
         <material name="Paint - Enamel Glossy (Black)"/>
       </visual>
       <collision name="Wheel_3_collision">
-        <origin xyz="0 0 0.005" rpy="-1.57079633 -0 0"/>
+        <origin xyz="0 0 0.005" rpy="0 -0 0"/>
         <geometry>
-          <cylinder radius="0.055" length="0.03"/>
+          <cylinder radius="0.055" length="0.025"/>
         </geometry>
       </collision>
     </link>
@@ -103,9 +103,9 @@
         <material name="Paint - Enamel Glossy (Black)"/>
       </visual>
       <collision name="Wheel_4_collision">
-        <origin xyz="0 0 0.005" rpy="-1.57079633 -0 0"/>
+        <origin xyz="0 0 0.005" rpy="0 -0 0"/>
         <geometry>
-          <cylinder radius="0.055" length="0.03"/>
+          <cylinder radius="0.055" length="0.025"/>
         </geometry>
       </collision>
     </link>
@@ -123,7 +123,7 @@
         <material name="Paint - Metallic (Black)"/>
       </visual>
       <collision name="Shoulder_1_collision">
-        <origin xyz="0 -0 0.1538" rpy="-3.14159265 -0 0"/>
+        <origin xyz="0 -0 -0.0425" rpy="-3.14159265 -1.57 0"/>
         <geometry>
           <box size="0.0875 0.0566 0.04"/>
         </geometry>
@@ -143,9 +143,9 @@
         <material name="Paint - Metallic (Red)"/>
       </visual>
       <collision name="Arm_1_collision">
-        <origin xyz="-0 -0.2163 -0.030699999" rpy="1.57079633 -0 -3.14159265"/>
+        <origin xyz="-0 0.2 -0.030699999" rpy="1.57079633 0 1.57"/>
         <geometry>
-          <box size="0.3925 0.07 0.030001"/>
+          <box size="0.3375 0.07 0.030001"/>
         </geometry>
       </collision>
     </link>
@@ -163,9 +163,9 @@
         <material name="Paint - Metallic (Red)"/>
       </visual>
       <collision name="Forearm_1_collision">
-        <origin xyz="-0 0.0 -0.0" rpy="-1.57079633 0 3.14159265"/>
+        <origin xyz="-0 -0.35325 -0.0" rpy="-1.57079633 0 1.57"/>
         <geometry>
-          <box size="0.2595 0.07 0.03"/>
+          <box size="0.215 0.07 0.03"/>
         </geometry>
       </collision>
     </link>
@@ -183,7 +183,7 @@
         <material name="Paint - Metallic (Green)"/>
       </visual>
       <collision name="HMI_1_collision">
-        <origin xyz="-0 -0.225 -0.3955" rpy="-0 -0 -1.57079633"/>
+        <origin xyz="-0 -0.025 -0.0" rpy="-0 -0 -0"/>
         <geometry>
           <box size="0.2 0.116672619 0.107833784"/>
         </geometry>
@@ -203,9 +203,9 @@
         <material name="Paint - Enamel Glossy (Black)"/>
       </visual>
       <collision name="lidar_link_1_collision">
-        <origin xyz="-0 0 0" rpy="0 -0 3.14159265"/>
+        <origin xyz="-0 0 0.02" rpy="0 -0 3.14159265"/>
         <geometry>
-          <box size="0.08135 0.0782820323 0.041"/>
+          <cylinder radius="0.035" length="0.041"/>
         </geometry>
       </collision>
     </link>
