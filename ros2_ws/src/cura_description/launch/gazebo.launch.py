@@ -8,6 +8,16 @@ from launch_ros.substitutions import FindPackageShare
 from ament_index_python.packages import get_package_share_directory
 
 
+import os
+from ament_index_python.packages import get_package_share_directory
+from launch.actions import SetEnvironmentVariable
+
+pkg_share = get_package_share_directory("cura_description")
+gz_resource_path = SetEnvironmentVariable(
+    name="GZ_SIM_RESOURCE_PATH",
+    value=[os.path.dirname(pkg_share), ":", os.environ.get("GZ_SIM_RESOURCE_PATH", "")],
+)
+
 def generate_launch_description():
     share = FindPackageShare("cura_description")
     description_file = PathJoinSubstitution([share, "urdf", "cura.xacro"])
@@ -30,7 +40,7 @@ def generate_launch_description():
         arguments=["-topic", "robot_description", "-name", "cura", "-allow_renaming", "true"],
         output="screen",
     )
-    # controllers = IncludeLaunchDescription(
-    #     PythonLaunchDescriptionSource(PathJoinSubstitution([share, "launch", "controllers.launch.py"]))
-    # )
+    controllers = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(PathJoinSubstitution([share, "launch", "controllers.launch.py"]))
+    )
     return LaunchDescription([gazebo, rsp, spawn])
