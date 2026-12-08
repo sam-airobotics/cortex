@@ -1,26 +1,64 @@
+# Unified ros2_control configuration for Cura: mobile chassis + manipulator.
+# The controller_manager loads this file through the gz_ros2_control plugin
+# (see cura_description/urdf/cura.xacro).  Spawners in
+# cura_control/launch/controllers.launch.py activate the controllers below.
 controller_manager:
   ros__parameters:
     update_rate: 100
+    use_sim_time: true
+
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
-    arm_trajectory_controller:
-      type: joint_trajectory_controller/JointTrajectoryController
 
-arm_trajectory_controller:
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+
+    arm_position_controller:
+      type: position_controllers/JointGroupPositionController
+
+
+diff_drive_controller:
   ros__parameters:
+    use_sim_time: true
+    left_wheel_names:
+      - fwl_joint
+      - bwl_joint
+    right_wheel_names:
+      - fwr_joint
+      - bwr_joint
+
+    wheel_separation: 0.3422
+    wheel_radius: 0.055
+
+    publish_rate: 50.0
+    base_frame_id: base_footprint
+    odom_frame_id: odom
+
+    enable_odom_tf: true
+    cmd_vel_timeout: 0.5
+    publish_limited_velocity: true
+    velocity_rolling_window_size: 10
+
+    linear.x.has_velocity_limits: true
+    linear.x.max_velocity: 1.0
+    linear.x.min_velocity: -1.0
+
+    angular.z.has_velocity_limits: true
+    angular.z.max_velocity: 2.0
+    angular.z.min_velocity: -2.0
+
+
+arm_position_controller:
+  ros__parameters:
+    use_sim_time: true
     joints:
       - arm_base_rotation
       - shoulder_joint
       - elbow_joint
-    command_interfaces:
-      - position
-    state_interfaces:
-      - position
-      - velocity
-    state_publish_rate: 50.0
-    action_monitor_rate: 20.0
-    allow_partial_joints_goal: true
+    interface_name: position
+
 
 joint_state_broadcaster:
   ros__parameters:
+    use_sim_time: true
     use_local_topics: false

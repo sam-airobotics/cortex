@@ -34,7 +34,7 @@
     <child link="Shoulder_1"/>
     <origin xyz="-0 -0 0.1538" rpy="3.14159265 -0 0"/>
     <axis xyz="0 -0 1"/>
-    <limit effort="1000.0" lower="0.0" upper="0.0" velocity="0.0"/>
+    <limit effort="1000.0" lower="-3.14159265" upper="3.14159265" velocity="2.0"/>
   </joint>
 
   <joint name="shoulder_joint" type="revolute">
@@ -42,15 +42,15 @@
     <child link="Arm_1"/>
     <origin xyz="-0 0.0306 -0.0625" rpy="1.57079633 3.14159265 -3.14159265"/>
     <axis xyz="-0 0 1"/>
-    <limit effort="1000.0" lower="0.0" upper="0.0" velocity="0.0"/>
+    <limit effort="1000.0" lower="-2.6" upper="2.6" velocity="2.0"/>
   </joint>
 
   <joint name="elbow_joint" type="revolute">
     <parent link="Arm_1"/>
     <child link="Forearm_1"/>
-    <origin xyz="-0 0.1375 -0.0306" rpy="0 -0 3.14159265"/>
+    <origin xyz="0 0.3546 -0.0267" rpy="0 -0 3.14159265"/>
     <axis xyz="0 0 1"/>
-    <limit effort="1000.0" lower="0.0" upper="0.0" velocity="0.0"/>
+    <limit effort="1000.0" lower="-2.8" upper="2.8" velocity="2.0"/>
   </joint>
 
   <joint name="hmi_joint" type="fixed">

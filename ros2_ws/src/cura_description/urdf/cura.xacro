@@ -151,24 +151,38 @@
     </link>
     <link name="Forearm_1">
       <inertial>
-        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <origin xyz="0 0.2171 -0.0039" rpy="0 0 0"/>
         <mass value="1.116863"/>
         <inertia ixx="0.000539817117" iyy="0.00635125086" izz="0.00672353853" ixy="0" iyz="0" ixz="0"/>
       </inertial>
       <visual name="Forearm_1_visual">
-        <origin xyz="-0 0.0 0.0" rpy="-1.57079633 0 3.14159265"/>
+        <origin xyz="0 0.2171 -0.0039" rpy="-1.57079633 0 3.14159265"/>
         <geometry>
           <mesh filename="package://cura_description/meshes/Forearm_1.stl" scale="0.001 0.001 0.001"/>
         </geometry>
         <material name="Paint - Metallic (Red)"/>
       </visual>
       <collision name="Forearm_1_collision">
-        <origin xyz="-0 -0.35325 -0.0" rpy="-1.57079633 0 1.57"/>
+        <origin xyz="0 -0.1362 -0.0039" rpy="-1.57079633 0 1.57"/>
         <geometry>
           <box size="0.215 0.07 0.03"/>
         </geometry>
       </collision>
     </link>
+    <!-- Tool Center Point: the physical end of the forearm. This frame is what
+         the teleop drives; the shoulder/elbow articulate to move it. -->
+    <link name="tcp_link">
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="0.0001"/>
+        <inertia ixx="1e-8" iyy="1e-8" izz="1e-8" ixy="0" iyz="0" ixz="0"/>
+      </inertial>
+    </link>
+    <joint name="tcp_joint" type="fixed">
+      <parent link="Forearm_1"/>
+      <child link="tcp_link"/>
+      <origin xyz="0 -0.2385 -0.0057" rpy="0 0 0"/>
+    </joint>
     <link name="HMI_1">
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -214,6 +228,26 @@
       <hardware>
         <plugin>gz_ros2_control/GazeboSimSystem</plugin>
       </hardware>
+      <joint name="fwl_joint">
+        <command_interface name="velocity"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+      <joint name="fwr_joint">
+        <command_interface name="velocity"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+      <joint name="bwl_joint">
+        <command_interface name="velocity"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
+      <joint name="bwr_joint">
+        <command_interface name="velocity"/>
+        <state_interface name="position"/>
+        <state_interface name="velocity"/>
+      </joint>
       <joint name="arm_base_rotation">
         <command_interface name="position"/>
         <state_interface name="position"/>

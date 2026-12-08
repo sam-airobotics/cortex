@@ -57,8 +57,8 @@ def generate_launch_description():
             "-name", "cura",
             "-allow_renaming", "true",
             "-x", "0.0",
-            "-y", "-1.5",
-            "-z", "0.05",
+            "-y", "+2.5",
+            "-z", "0.1",
         ],
         output="screen",
     )

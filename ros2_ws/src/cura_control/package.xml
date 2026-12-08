@@ -15,6 +15,11 @@
   <exec_depend>controller_manager</exec_depend>
   <exec_depend>joint_state_broadcaster</exec_depend>
   <exec_depend>diff_drive_controller</exec_depend>
+  <exec_depend>position_controllers</exec_depend>
+  <exec_depend>cura_arm</exec_depend>
+  <exec_depend>cura_description</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
     
   <export>
     <build_type>ament_cmake</build_type>
