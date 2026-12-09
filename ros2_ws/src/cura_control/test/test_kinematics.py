@@ -1,6 +1,6 @@
 import numpy as np
 
-from cura_arm.kinematics import (
+from cura_control.kinematics import (
     JOINT_LIMITS,
     TOOL_OFFSET,
     forward_kinematics,

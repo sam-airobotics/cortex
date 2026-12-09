@@ -77,7 +77,7 @@ def generate_launch_description():
     # Keyboard teleoperation node, attached to the controlling terminal so the
     # keys work even though `ros2 launch` does not give it a TTY on stdin.
     teleop = Node(
-        package="cura_arm",
+        package="cura_control",
         executable="teleop",
         name="cura_teleop",
         output="screen",

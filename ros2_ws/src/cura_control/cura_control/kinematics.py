@@ -23,7 +23,7 @@ is solved both ways:
 The module is dependency light (only numpy) and can be run directly to
 sanity-check the pipeline::
 
-    python3 -m cura_arm.kinematics
+    python3 -m cura_control.kinematics
 """
 
 from __future__ import annotations
