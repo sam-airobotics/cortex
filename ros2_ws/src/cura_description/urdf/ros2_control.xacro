@@ -10,12 +10,12 @@
       <state_interface name="position"/>
       <state_interface name="velocity"/>
     </joint>
-    <joint name="fwl_joint">
+    <joint name="bwr_joint">
       <command_interface name="position"/>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
     </joint>
-    <joint name="bwr_joint">
+    <joint name="fwl_joint">
       <command_interface name="position"/>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
@@ -25,7 +25,7 @@
       <state_interface name="position"/>
       <state_interface name="velocity"/>
     </joint>
-    <joint name="arm_base_rotation">
+    <joint name="robobase_rotation">
       <command_interface name="position"/>
       <state_interface name="position"/>
       <state_interface name="velocity"/>

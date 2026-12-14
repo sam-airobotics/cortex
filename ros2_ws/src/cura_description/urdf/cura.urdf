@@ -3,180 +3,100 @@
   <link name="base_link">
     <inertial>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="16.120307"/>
-      <inertia ixx="0.435417337" iyy="0.436028901" izz="0.556829324" ixy="0" iyz="0" ixz="0"/>
+      <mass value="16.087187"/>
+      <inertia ixx="0.365138377" iyy="0.365138377" izz="0.416306236" ixy="0" iyz="0" ixz="0"/>
     </inertial>
     <visual name="base_link_visual">
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
         <mesh filename="package://cura_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
       </geometry>
-      <material name="Paint - Metallic (Silver)"/>
+      <material name="Steel - Satin"/>
     </visual>
     <collision name="base_link_collision">
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
-        <box size="0.4555 0.455 0.3422"/>
+        <cylinder radius="0.2275" length="0.3422"/>
       </geometry>
     </collision>
   </link>
-  <link name="Wheel_1">
+  <link name="fwr_1">
     <inertial>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <mass value="0.127043"/>
       <inertia ixx="0.000105604494" iyy="0.000105604494" izz="0.000192152538" ixy="0" iyz="0" ixz="0"/>
     </inertial>
-    <visual name="Wheel_1_visual">
-      <origin xyz="0 0 0.005" rpy="-1.57079633 -0 0"/>
+    <visual name="fwr_1_visual">
+      <origin xyz="0 0 0.02" rpy="-1.57079633 0 3.14159265"/>
       <geometry>
-        <mesh filename="package://cura_description/meshes/Wheel_1.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://cura_description/meshes/fwr_1.stl" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="Paint - Enamel Glossy (Black)"/>
     </visual>
-    <collision name="Wheel_1_collision">
-      <origin xyz="0 0 0.005" rpy="-1.57079633 -0 0"/>
+    <collision name="fwr_1_collision">
+      <origin xyz="0 0 0.02" rpy="-1.57079633 0 3.14159265"/>
       <geometry>
         <cylinder radius="0.055" length="0.03"/>
       </geometry>
     </collision>
   </link>
-  <link name="Wheel_2">
+  <link name="bwr_1">
     <inertial>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <mass value="0.127043"/>
       <inertia ixx="0.000105604494" iyy="0.000105604494" izz="0.000192152538" ixy="0" iyz="0" ixz="0"/>
     </inertial>
-    <visual name="Wheel_2_visual">
-      <origin xyz="0 0 0.005" rpy="-1.57079633 -0 0"/>
+    <visual name="bwr_1_visual">
+      <origin xyz="0 0 0.02" rpy="-1.57079633 0 3.14159265"/>
       <geometry>
-        <mesh filename="package://cura_description/meshes/Wheel_2.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://cura_description/meshes/bwr_1.stl" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="Paint - Enamel Glossy (Black)"/>
     </visual>
-    <collision name="Wheel_2_collision">
-      <origin xyz="0 0 0.005" rpy="-1.57079633 -0 0"/>
+    <collision name="bwr_1_collision">
+      <origin xyz="0 0 0.02" rpy="-1.57079633 0 3.14159265"/>
       <geometry>
         <cylinder radius="0.055" length="0.03"/>
       </geometry>
     </collision>
   </link>
-  <link name="Wheel_3">
+  <link name="fwl_1">
     <inertial>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <mass value="0.127043"/>
       <inertia ixx="0.000105604494" iyy="0.000105604494" izz="0.000192152538" ixy="0" iyz="0" ixz="0"/>
     </inertial>
-    <visual name="Wheel_3_visual">
-      <origin xyz="0 0 0.005" rpy="-1.57079633 -0 0"/>
+    <visual name="fwl_1_visual">
+      <origin xyz="-0 0 0.02" rpy="-1.57079633 -0 3.14159265"/>
       <geometry>
-        <mesh filename="package://cura_description/meshes/Wheel_3.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://cura_description/meshes/fwl_1.stl" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="Paint - Enamel Glossy (Black)"/>
     </visual>
-    <collision name="Wheel_3_collision">
-      <origin xyz="0 0 0.005" rpy="-1.57079633 -0 0"/>
+    <collision name="fwl_1_collision">
+      <origin xyz="-0 0 0.02" rpy="-1.57079633 -0 3.14159265"/>
       <geometry>
         <cylinder radius="0.055" length="0.03"/>
       </geometry>
     </collision>
   </link>
-  <link name="Wheel_4">
+  <link name="bwl_1">
     <inertial>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <mass value="0.127043"/>
       <inertia ixx="0.000105604494" iyy="0.000105604494" izz="0.000192152538" ixy="0" iyz="0" ixz="0"/>
     </inertial>
-    <visual name="Wheel_4_visual">
-      <origin xyz="0 0 0.005" rpy="-1.57079633 -0 0"/>
+    <visual name="bwl_1_visual">
+      <origin xyz="-0 0 0.02" rpy="-1.57079633 -0 3.14159265"/>
       <geometry>
-        <mesh filename="package://cura_description/meshes/Wheel_4.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://cura_description/meshes/bwl_1.stl" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="Paint - Enamel Glossy (Black)"/>
     </visual>
-    <collision name="Wheel_4_collision">
-      <origin xyz="0 0 0.005" rpy="-1.57079633 -0 0"/>
+    <collision name="bwl_1_collision">
+      <origin xyz="-0 0 0.02" rpy="-1.57079633 -0 3.14159265"/>
       <geometry>
         <cylinder radius="0.055" length="0.03"/>
-      </geometry>
-    </collision>
-  </link>
-  <link name="Shoulder_1">
-    <inertial>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="0.522929"/>
-      <inertia ixx="0.000209326736" iyy="0.000403363463" izz="0.000473242465" ixy="0" iyz="0" ixz="0"/>
-    </inertial>
-    <visual name="Shoulder_1_visual">
-      <origin xyz="0 -0 0.1538" rpy="-3.14159265 -0 0"/>
-      <geometry>
-        <mesh filename="package://cura_description/meshes/Shoulder_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-      <material name="Paint - Metallic (Black)"/>
-    </visual>
-    <collision name="Shoulder_1_collision">
-      <origin xyz="0 -0 0.1538" rpy="-3.14159265 -0 0"/>
-      <geometry>
-        <box size="0.0875 0.0566 0.04"/>
-      </geometry>
-    </collision>
-  </link>
-  <link name="Arm_1">
-    <inertial>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="1.688665"/>
-      <inertia ixx="0.000816196527" iyy="0.0218057748" izz="0.0223686547" ixy="0" iyz="0" ixz="0"/>
-    </inertial>
-    <visual name="Arm_1_visual">
-      <origin xyz="-0 -0.2163 -0.030699999" rpy="1.57079633 -0 -3.14159265"/>
-      <geometry>
-        <mesh filename="package://cura_description/meshes/Arm_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-      <material name="Paint - Metallic (Red)"/>
-    </visual>
-    <collision name="Arm_1_collision">
-      <origin xyz="-0 -0.2163 -0.030699999" rpy="1.57079633 -0 -3.14159265"/>
-      <geometry>
-        <box size="0.3925 0.07 0.030001"/>
-      </geometry>
-    </collision>
-  </link>
-  <link name="Forearm_1">
-    <inertial>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="1.116863"/>
-      <inertia ixx="0.000539817117" iyy="0.00635125086" izz="0.00672353853" ixy="0" iyz="0" ixz="0"/>
-    </inertial>
-    <visual name="Forearm_1_visual">
-      <origin xyz="-0 0.2163 -0.032200001" rpy="-1.57079633 0 3.14159265"/>
-      <geometry>
-        <mesh filename="package://cura_description/meshes/Forearm_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-      <material name="Paint - Metallic (Red)"/>
-    </visual>
-    <collision name="Forearm_1_collision">
-      <origin xyz="-0 0.2163 -0.032200001" rpy="-1.57079633 0 3.14159265"/>
-      <geometry>
-        <box size="0.2595 0.07 0.03"/>
-      </geometry>
-    </collision>
-  </link>
-  <link name="HMI_1">
-    <inertial>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <mass value="0.821214"/>
-      <inertia ixx="0.00172732955" iyy="0.00353314492" izz="0.00366894463" ixy="0" iyz="0" ixz="0"/>
-    </inertial>
-    <visual name="HMI_1_visual">
-      <origin xyz="-0 -0.225 -0.3955" rpy="-0 -0 -1.57079633"/>
-      <geometry>
-        <mesh filename="package://cura_description/meshes/HMI_1.stl" scale="0.001 0.001 0.001"/>
-      </geometry>
-      <material name="Paint - Metallic (Green)"/>
-    </visual>
-    <collision name="HMI_1_collision">
-      <origin xyz="-0 -0.225 -0.3955" rpy="-0 -0 -1.57079633"/>
-      <geometry>
-        <box size="0.2 0.116672619 0.107833784"/>
       </geometry>
     </collision>
   </link>
@@ -200,56 +120,161 @@
       </geometry>
     </collision>
   </link>
+  <link name="shoulder_1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.979361"/>
+      <inertia ixx="0.000365434275" iyy="0.000705961155" izz="0.000838786991" ixy="0" iyz="0" ixz="0"/>
+    </inertial>
+    <visual name="shoulder_1_visual">
+      <origin xyz="-0.0195 0 -0.1595" rpy="-0 0 0"/>
+      <geometry>
+        <mesh filename="package://cura_description/meshes/shoulder_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="Steel - Satin"/>
+    </visual>
+    <collision name="shoulder_1_collision">
+      <origin xyz="-0.0195 0 -0.1595" rpy="-0 0 0"/>
+      <geometry>
+        <box size="0.085 0.05525 0.03775"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="arm_1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.602904"/>
+      <inertia ixx="0.000909280688" iyy="0.014665311" izz="0.0147664609" ixy="0" iyz="0" ixz="0"/>
+    </inertial>
+    <visual name="arm_1_visual">
+      <origin xyz="0 0.17725 -0.03275" rpy="1.57079633 -0 0"/>
+      <geometry>
+        <mesh filename="package://cura_description/meshes/arm_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="Steel - Satin"/>
+    </visual>
+    <collision name="arm_1_collision">
+      <origin xyz="0 0.17725 -0.03275" rpy="1.57079633 -0 0"/>
+      <geometry>
+        <box size="0.32675 0.0615 0.055"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="forearm_1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.504008"/>
+      <inertia ixx="9.28214733e-05" iyy="0.00312843606" izz="0.00315061242" ixy="0" iyz="0" ixz="0"/>
+    </inertial>
+    <visual name="forearm_1_visual">
+      <origin xyz="0.28275 -0.209125 0.016875" rpy="-1.57079633 0 0"/>
+      <geometry>
+        <mesh filename="package://cura_description/meshes/forearm_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="Steel - Satin"/>
+    </visual>
+    <collision name="forearm_1_collision">
+      <origin xyz="0.28275 -0.209125 0.016875" rpy="-1.57079633 0 0"/>
+      <geometry>
+        <box size="0.271375 0.037 0.029"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="hmi_link_1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.570889"/>
+      <inertia ixx="0.00335122987" iyy="0.0069119116" izz="0.0069119116" ixy="0" iyz="0" ixz="0"/>
+    </inertial>
+    <visual name="hmi_link_1_visual">
+      <origin xyz="-0 -0.225 -0.3955" rpy="0 -0 -1.57079633"/>
+      <geometry>
+        <mesh filename="package://cura_description/meshes/hmi_link_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="Paint - Metallic (Blue)"/>
+    </visual>
+    <collision name="hmi_link_1_collision">
+      <origin xyz="-0 -0.225 -0.3955" rpy="0 -0 -1.57079633"/>
+      <geometry>
+        <box size="0.2 0.113137085 0.113137085"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="camera_link_1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.792815"/>
+      <inertia ixx="0.000165169792" iyy="0.000720140292" izz="0.000766387833" ixy="0" iyz="0" ixz="0"/>
+    </inertial>
+    <visual name="camera_link_1_visual">
+      <origin xyz="-0.254497475 0 -0.455604076" rpy="0 -0 3.14159265"/>
+      <geometry>
+        <mesh filename="package://cura_description/meshes/camera_link_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="Steel - Satin"/>
+    </visual>
+    <collision name="camera_link_1_collision">
+      <origin xyz="-0.254497475 0 -0.455604076" rpy="0 -0 3.14159265"/>
+      <geometry>
+        <box size="0.1 0.04 0.03"/>
+      </geometry>
+    </collision>
+  </link>
   <joint name="fwr_joint" type="revolute">
-    <origin xyz="0.205 -0.1711 -0.0425" rpy="1.57079633 -0 0"/>
+    <origin xyz="0.205 -0.1591 -0.0425" rpy="-1.57079633 -0 3.14159265"/>
     <parent link="base_link"/>
-    <child link="Wheel_1"/>
-    <axis xyz="0 0 1"/>
-  </joint>
-  <joint name="fwl_joint" type="revolute">
-    <origin xyz="0.205 0.1711 -0.0425" rpy="-1.57079633 -0 0"/>
-    <parent link="base_link"/>
-    <child link="Wheel_2"/>
+    <child link="fwr_1"/>
     <axis xyz="0 0 1"/>
   </joint>
   <joint name="bwr_joint" type="revolute">
-    <origin xyz="-0.205 -0.1711 -0.0425" rpy="1.57079633 -0 0"/>
+    <origin xyz="-0.205 -0.1591 -0.0425" rpy="-1.57079633 -0 3.14159265"/>
     <parent link="base_link"/>
-    <child link="Wheel_3"/>
+    <child link="bwr_1"/>
     <axis xyz="0 0 1"/>
   </joint>
-  <joint name="bwl_joint" type="revolute">
-    <origin xyz="-0.205 0.1711 -0.04225" rpy="-1.57079633 -0 0"/>
+  <joint name="fwl_joint" type="revolute">
+    <origin xyz="0.205 0.1591 -0.0425" rpy="1.57079633 0 -3.14159265"/>
     <parent link="base_link"/>
-    <child link="Wheel_4"/>
-    <axis xyz="0 0 1"/>
-  </joint>
-  <joint name="arm_base_rotation" type="revolute">
-    <origin xyz="-0 -0 0.1538" rpy="3.14159265 -0 0"/>
-    <parent link="base_link"/>
-    <child link="Shoulder_1"/>
-    <axis xyz="0 -0 1"/>
-  </joint>
-  <joint name="shoulder_joint" type="revolute">
-    <origin xyz="-0 0.0306 0.2163" rpy="1.57079633 -0 -3.14159265"/>
-    <parent link="Shoulder_1"/>
-    <child link="Arm_1"/>
+    <child link="fwl_1"/>
     <axis xyz="-0 0 1"/>
   </joint>
-  <joint name="elbow_joint" type="revolute">
-    <origin xyz="-0 -0.030600001 0.5708" rpy="-1.57079633 -0 -3.14159265"/>
-    <parent link="Arm_1"/>
-    <child link="Forearm_1"/>
-    <axis xyz="-0 -0 1"/>
-  </joint>
-  <joint name="hmi_joint" type="fixed">
-    <origin xyz="-0.225 -0 0.3955" rpy="0 -0 1.57079633"/>
+  <joint name="bwl_joint" type="revolute">
+    <origin xyz="-0.205 0.1591 -0.04225" rpy="1.57079633 0 -3.14159265"/>
     <parent link="base_link"/>
-    <child link="HMI_1"/>
+    <child link="bwl_1"/>
+    <axis xyz="-0 0 1"/>
   </joint>
   <joint name="lidar_joint" type="fixed">
     <origin xyz="0 -0 0" rpy="3.14159265 -0 3.14159265"/>
     <parent link="base_link"/>
     <child link="lidar_link_1"/>
+  </joint>
+  <joint name="robobase_rotation" type="revolute">
+    <origin xyz="0.0195 -0 0.1595" rpy="-0 0 3.14159265"/>
+    <parent link="base_link"/>
+    <child link="shoulder_1"/>
+    <axis xyz="-0 0 1"/>
+  </joint>
+  <joint name="shoulder_joint" type="revolute">
+    <origin xyz="-0 0.03275 0.17725" rpy="-1.57079633 1.57079633 0"/>
+    <parent link="shoulder_1"/>
+    <child link="arm_1"/>
+    <axis xyz="-0 0 1"/>
+  </joint>
+  <joint name="elbow_joint" type="revolute">
+    <origin xyz="-0.28275 0.016875 0.209125" rpy="1.57079633 -1.57079633 0"/>
+    <parent link="arm_1"/>
+    <child link="forearm_1"/>
+    <axis xyz="0 -0 1"/>
+  </joint>
+  <joint name="hmi_joint" type="fixed">
+    <origin xyz="-0.225 -0 0.3955" rpy="0 -0 1.57079633"/>
+    <parent link="base_link"/>
+    <child link="hmi_link_1"/>
+  </joint>
+  <joint name="camera_joint" type="fixed">
+    <origin xyz="-0.254497475 0 0.455604076" rpy="0 -0 3.14159265"/>
+    <parent link="hmi_link_1"/>
+    <child link="camera_link_1"/>
   </joint>
 </robot>

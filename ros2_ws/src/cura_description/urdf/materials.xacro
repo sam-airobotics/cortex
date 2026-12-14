@@ -1,18 +1,21 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <material name="Paint - Metallic (Silver)">
-    <color rgba="0.75 0.75 0.75 1.0"/>
+  <material name="white">
+    <color rgba="1.000000 1.000000 1.000000 1.000000"/>
   </material>
-  <material name="Paint - Enamel Glossy (Black)">
-    <color rgba="0.02 0.02 0.02 1.0"/>
+  <material name="black">
+    <color rgba="0.000000 0.000000 0.000000 1.000000"/>
   </material>
-  <material name="Paint - Metallic (Black)">
-    <color rgba="0.10 0.10 0.10 1.0"/>
+  <material name="blue">
+    <color rgba="0.000000 0.00000 1.00000 1.000000"/>
   </material>
-  <material name="Paint - Metallic (Red)">
-    <color rgba="0.80 0.10 0.10 1.0"/>
+  <material name="red">
+    <color rgba="1.000000 0.00000 0.00000 1.000000"/>
   </material>
-  <material name="Paint - Metallic (Green)">
-    <color rgba="0.10 0.65 0.20 1.0"/>
+  <material name="yellow">
+    <color rgba="0.000000 1.00000 1.00000 1.000000"/>
+  </material>
+  <material name="green">
+    <color rgba="0.000000 1.00000 0.00000 1.000000"/>
   </material>
 </robot>

@@ -1,145 +1,92 @@
 <?xml version="1.0"?>
 <robot name="cura" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <gazebo reference="base_link">
-    <visual name="base_link_visual">
-      <material>
-        <ambient>0.75 0.75 0.75 1</ambient>
-        <diffuse>0.75 0.75 0.75 1</diffuse>
-        <specular>0.6 0.6 0.6 1</specular>
-      </material>
-    </visual>
+    <material>Gazebo/Grey</material>
     <mu1>0.2</mu1>
     <mu2>0.2</mu2>
     <self_collide>false</self_collide>
     <gravity>true</gravity>
   </gazebo>
-  <gazebo reference="Wheel_1">
-    <visual name="Wheel_1_visual">
-      <material>
-        <ambient>0.02 0.02 0.02 1</ambient>
-        <diffuse>0.02 0.02 0.02 1</diffuse>
-        <specular>0.3 0.3 0.3 1</specular>
-      </material>
-    </visual>
-    <mu1>1.0</mu1>
-    <mu2>0.2</mu2>
-    <kp>1000000.0</kp>
-    <kd>10.0</kd>
-    <fdir1>1 0 0</fdir1>
-    <self_collide>false</self_collide>
-    <gravity>true</gravity>
-  </gazebo>
-  <gazebo reference="Wheel_2">
-    <visual name="Wheel_2_visual">
-      <material>
-        <ambient>0.02 0.02 0.02 1</ambient>
-        <diffuse>0.02 0.02 0.02 1</diffuse>
-        <specular>0.3 0.3 0.3 1</specular>
-      </material>
-    </visual>
-    <mu1>1.0</mu1>
-    <mu2>0.2</mu2>
-    <kp>1000000.0</kp>
-    <kd>10.0</kd>
-    <fdir1>1 0 0</fdir1>
-    <self_collide>false</self_collide>
-    <gravity>true</gravity>
-  </gazebo>
-  <gazebo reference="Wheel_3">
-    <visual name="Wheel_3_visual">
-      <material>
-        <ambient>0.02 0.02 0.02 1</ambient>
-        <diffuse>0.02 0.02 0.02 1</diffuse>
-        <specular>0.3 0.3 0.3 1</specular>
-      </material>
-    </visual>
-    <mu1>1.0</mu1>
-    <mu2>0.2</mu2>
-    <kp>1000000.0</kp>
-    <kd>10.0</kd>
-    <fdir1>1 0 0</fdir1>
-    <self_collide>false</self_collide>
-    <gravity>true</gravity>
-  </gazebo>
-  <gazebo reference="Wheel_4">
-    <visual name="Wheel_4_visual">
-      <material>
-        <ambient>0.02 0.02 0.02 1</ambient>
-        <diffuse>0.02 0.02 0.02 1</diffuse>
-        <specular>0.3 0.3 0.3 1</specular>
-      </material>
-    </visual>
-    <mu1>1.0</mu1>
-    <mu2>0.2</mu2>
-    <kp>1000000.0</kp>
-    <kd>10.0</kd>
-    <fdir1>1 0 0</fdir1>
-    <self_collide>false</self_collide>
-    <gravity>true</gravity>
-  </gazebo>
-  <gazebo reference="Shoulder_1">
-    <visual name="Shoulder_1_visual">
-      <material>
-        <ambient>0.10 0.10 0.10 1</ambient>
-        <diffuse>0.10 0.10 0.10 1</diffuse>
-        <specular>0.4 0.4 0.4 1</specular>
-      </material>
-    </visual>
+  <gazebo reference="fwr_1">
+    <material>Gazebo/Grey</material>
     <mu1>0.2</mu1>
     <mu2>0.2</mu2>
     <self_collide>false</self_collide>
     <gravity>true</gravity>
   </gazebo>
-  <gazebo reference="Arm_1">
-    <visual name="Arm_1_visual">
-      <material>
-        <ambient>0.80 0.10 0.10 1</ambient>
-        <diffuse>0.80 0.10 0.10 1</diffuse>
-        <specular>0.5 0.3 0.3 1</specular>
-      </material>
-    </visual>
+  <gazebo reference="bwr_1">
+    <material>Gazebo/Grey</material>
     <mu1>0.2</mu1>
     <mu2>0.2</mu2>
     <self_collide>false</self_collide>
     <gravity>true</gravity>
   </gazebo>
-  <gazebo reference="Forearm_1">
-    <visual name="Forearm_1_visual">
-      <material>
-        <ambient>0.80 0.10 0.10 1</ambient>
-        <diffuse>0.80 0.10 0.10 1</diffuse>
-        <specular>0.5 0.3 0.3 1</specular>
-      </material>
-    </visual>
+  <gazebo reference="fwl_1">
+    <material>Gazebo/Grey</material>
     <mu1>0.2</mu1>
     <mu2>0.2</mu2>
     <self_collide>false</self_collide>
     <gravity>true</gravity>
   </gazebo>
-  <gazebo reference="HMI_1">
-    <visual name="HMI_1_visual">
-      <material>
-        <ambient>0.10 0.65 0.20 1</ambient>
-        <diffuse>0.10 0.65 0.20 1</diffuse>
-        <specular>0.3 0.5 0.3 1</specular>
-      </material>
-    </visual>
+  <gazebo reference="bwl_1">
+    <material>Gazebo/Grey</material>
     <mu1>0.2</mu1>
     <mu2>0.2</mu2>
     <self_collide>false</self_collide>
     <gravity>true</gravity>
   </gazebo>
   <gazebo reference="lidar_link_1">
-    <visual name="lidar_link_1_visual">
-      <material>
-        <ambient>0.02 0.02 0.02 1</ambient>
-        <diffuse>0.02 0.02 0.02 1</diffuse>
-        <specular>0.3 0.3 0.3 1</specular>
-      </material>
-    </visual>
+    <material>Gazebo/Grey</material>
     <mu1>0.2</mu1>
     <mu2>0.2</mu2>
     <self_collide>false</self_collide>
     <gravity>true</gravity>
+  </gazebo>
+  <gazebo reference="shoulder_1">
+    <material>Gazebo/Grey</material>
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2>
+    <self_collide>false</self_collide>
+    <gravity>true</gravity>
+  </gazebo>
+  <gazebo reference="arm_1">
+    <material>Gazebo/Grey</material>
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2>
+    <self_collide>false</self_collide>
+    <gravity>true</gravity>
+  </gazebo>
+  <gazebo reference="forearm_1">
+    <material>Gazebo/Grey</material>
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2>
+    <self_collide>false</self_collide>
+    <gravity>true</gravity>
+  </gazebo>
+  <gazebo reference="hmi_link_1">
+    <material>Gazebo/Grey</material>
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2>
+    <self_collide>false</self_collide>
+    <gravity>true</gravity>
+  </gazebo>
+  <gazebo reference="camera_link_1">
+    <material>Gazebo/Grey</material>
+    <mu1>0.2</mu1>
+    <mu2>0.2</mu2>
+    <self_collide>false</self_collide>
+    <gravity>true</gravity>
+  </gazebo>
+  <gazebo>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>joint_states</topic>
+      <joint_name>fwr_joint</joint_name>
+      <joint_name>bwr_joint</joint_name>
+      <joint_name>fwl_joint</joint_name>
+      <joint_name>bwl_joint</joint_name>
+      <joint_name>robobase_rotation</joint_name>
+      <joint_name>shoulder_joint</joint_name>
+      <joint_name>elbow_joint</joint_name>
+    </plugin>
   </gazebo>
 </robot>
