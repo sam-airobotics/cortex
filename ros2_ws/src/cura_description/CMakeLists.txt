@@ -26,6 +26,6 @@ endif()
 ament_package()
 
 install(
-  DIRECTORY config launch urdf meshes rviz hospital_ward
+  DIRECTORY config launch urdf meshes rviz worlds models
   DESTINATION share/${PROJECT_NAME}
 )

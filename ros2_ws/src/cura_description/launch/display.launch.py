@@ -1,64 +1,21 @@
 from launch import LaunchDescription
+from launch.substitutions import Command, FindExecutable, PathJoinSubstitution
 from launch_ros.actions import Node
-
-from launch.substitutions import Command
-from launch.substitutions import PathJoinSubstitution
-
+from launch_ros.parameter_descriptions import ParameterValue
 from launch_ros.substitutions import FindPackageShare
 
 
 def generate_launch_description():
-
-    # Package Name
-    package_name = "cura_description"
-
-    # Robot Description Path
-    robot_description_path = PathJoinSubstitution([
-        FindPackageShare(package_name),
-        "urdf",
-        "cura.xacro"
-    ])
-
-    # Robot Description
-    robot_description = Command([
-        "xacro ",
-        robot_description_path
-    ])
-
-    # Robot State Publisher
-    robot_state_publisher = Node(
-        package="robot_state_publisher",
-        executable="robot_state_publisher",
-        output="screen",
-        parameters=[{
-            "robot_description": robot_description
-        }]
+    share = FindPackageShare("cura_description")
+    description_file = PathJoinSubstitution([share, "urdf", "cura.xacro"])
+    rviz_file = PathJoinSubstitution([share, "rviz", "cura.rviz"])
+    robot_description = ParameterValue(
+        Command([FindExecutable(name="xacro"), " ", description_file]), value_type=str
     )
-
-    joint_state_publisher = Node(
-        package='joint_state_publisher',
-        executable='joint_state_publisher',
-        output='screen'
+    rsp = Node(
+        package="robot_state_publisher", executable="robot_state_publisher", output="screen",
+        parameters=[{"robot_description": robot_description, "use_sim_time": False}],
     )
-
-    # RViz Config Path
-    rviz_config_path = PathJoinSubstitution([
-        FindPackageShare(package_name),
-        "rviz",
-        "cura.rviz"
-    ])
-
-    # RViz Node
-    rviz2 = Node(
-        package="rviz2",
-        executable="rviz2",
-        name="rviz2",
-        output="screen",
-        arguments=["-d", rviz_config_path]
-    )
-
-    return LaunchDescription([
-        robot_state_publisher,
-        joint_state_publisher,
-        rviz2
-    ])
+    jsp = Node(package="joint_state_publisher", executable="joint_state_publisher", output="screen")
+    rviz = Node(package="rviz2", executable="rviz2", output="screen", arguments=["-d", rviz_file])
+    return LaunchDescription([rsp, jsp, rviz])

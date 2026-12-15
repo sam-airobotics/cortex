@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="cura">
+
+  <joint name="fwr_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="fwr"/>
+    <origin xyz="0.205 -0.1591 -0.0425" rpy="-1.57079633 -3.14159265 3.14159265"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <joint name="bwr_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="bwr"/>
+    <origin xyz="-0.205 -0.1591 -0.0425" rpy="-1.57079633 -3.14159265 3.14159265"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <joint name="fwl_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="fwl"/>
+    <origin xyz="0.205 0.1591 -0.0425" rpy="1.57079633 3.14159265 3.14159265"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <joint name="bwl_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="bwl"/>
+    <origin xyz="-0.205 0.1591 -0.04225" rpy="1.57079633 3.14159265 3.14159265"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0 -0 0" rpy="3.14159265 -0 3.14159265"/>
+  </joint>
+
+  <joint name="robobase_rotation" type="revolute">
+    <parent link="base_link"/>
+    <child link="shoulder"/>
+    <origin xyz="0.0195 -0 0.1595" rpy="-0 0 3.14159265"/>
+    <axis xyz="-0 0 1"/>
+    <limit effort="30" velocity="1.0" lower="-1.57079633" upper="1.57079633"/>
+  </joint>
+
+  <joint name="shoulder_joint" type="revolute">
+    <parent link="shoulder"/>
+    <child link="arm"/>
+    <origin xyz="-0.0195 0.03275 0.0175" rpy="-1.57079633 1.57079633 0"/>
+    <axis xyz="-0 0 1"/>
+    <limit effort="30" velocity="1.0" lower="-1.57079633" upper="1.57079633"/>
+  </joint>
+
+  <joint name="elbow_joint" type="revolute">
+    <parent link="arm"/>
+    <child link="forearm"/>
+    <origin xyz="-0.2825 -0.032 -0.02" rpy="3.14 0 0"/>
+    <axis xyz="0 -0 1"/>
+    <limit effort="30" velocity="1.0" lower="-1.57079633" upper="1.57079633"/>
+  </joint>
+
+  <joint name="hmi_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="hmi_link"/>
+    <origin xyz="-0.225 -0 0.3955" rpy="0 -0 1.57079633"/>
+  </joint>
+
+  <joint name="camera_joint" type="fixed">
+    <parent link="hmi_link"/>
+    <child link="camera_link"/>
+    <origin xyz="-0.0 0.0275 0.06" rpy="0 -0 -1.57079633"/>
+  </joint>
+
+</robot>

@@ -5,15 +5,6 @@
 A complete **ROS 2 Jazzy** and **Gazebo Harmonic** simulation of **Cura**, a compact medical assistance robot designed for hospital environments.
 
 The simulation integrates a four-wheel differential-drive platform with **LiDAR, RGB camera, IMU, SLAM, localization, autonomous navigation, and a custom hospital ward environment**.
-
----
-
-### 🎥 Project
-
-<a href="assets/videos/cura_animation.svg">
-  <img src="assets/videos/cura_animation.svg" width="700" alt="Cura Simulation">
-</a>
-
 </div>
 
 ---
@@ -49,7 +40,7 @@ This provides the foundation for developing a larger hospital-assistance and hum
 
 | Cura in RViz | Cura in Gazebo |
 |:---:|:---:|
-| ![](assets/images/cura_rviz.png) | ![](assets/images/cura_gazebo.png) |
+| ![](assets/images/robot/cura_rviz.png) | ![](assets/images/robot/cura_gazebo.png) |
 
 </div>
 
@@ -59,15 +50,15 @@ Cura uses a four-wheel differential-drive configuration with:
 
 - `base_footprint`
 - `base_link`
-- Front-left and front-right wheels
-- Rear-left and rear-right wheels
-- LiDAR
-- RGB camera
-- IMU
-- HMI module
-- Storage module
-- Transparent sanitation tank
-- Ultrasonic humidifier
+-  Front-left and front-right wheels
+-  Rear-left and rear-right wheels
+-  LiDAR
+-  RGB camera
+-  IMU
+-  HMI module
+-  Storage module
+-  Transparent sanitation tank
+-  Ultrasonic humidifier
 
 The robot geometry is defined using **Xacro/URDF**, with visual and collision meshes stored as STL files.
 
@@ -169,14 +160,14 @@ Cura is simulated inside a custom hospital ward environment.
 
 <div align="center">
 
-![](assets/images/cura_world.png)
+![](assets/images/world/hospital-world1.png)
 
 </div>
 
 The world is defined in:
 
 ```text
-cura_description/hospital_ward/hospital_ward.sdf
+cura_description/worlds/hospital.world
 ```
 
 The environment contains separate meshes for:
