@@ -5,15 +5,6 @@
 A complete **ROS 2 Jazzy** and **Gazebo Harmonic** simulation of **Cura**, a compact medical assistance robot designed for hospital environments.
 
 The simulation integrates a four-wheel differential-drive platform with **LiDAR, RGB camera, IMU, SLAM, localization, autonomous navigation, and a custom hospital ward environment**.
-
----
-
-### 🎥 Project
-
-<a href="assets/videos/cura_animation.svg">
-  <img src="assets/videos/cura_animation.svg" width="700" alt="Cura Simulation">
-</a>
-
 </div>
 
 ---
