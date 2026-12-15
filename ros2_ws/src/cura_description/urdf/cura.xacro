@@ -38,7 +38,7 @@
     <visual name="fwr_visual">
       <origin xyz="0 0 0.02" rpy="-1.57079633 0 3.14159265"/>
       <geometry>
-        <mesh filename="package://cura_description/meshes/fwr_1.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://cura_description/meshes/fwr.stl" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="black"/>
     </visual>
@@ -58,7 +58,7 @@
     <visual name="bwr_visual">
       <origin xyz="0 0 0.02" rpy="-1.57079633 0 3.14159265"/>
       <geometry>
-        <mesh filename="package://cura_description/meshes/bwr_1.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://cura_description/meshes/bwr.stl" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="black"/>
     </visual>
@@ -78,7 +78,7 @@
     <visual name="fwl_visual">
       <origin xyz="-0 0 0.02" rpy="-1.57079633 -0 3.14159265"/>
       <geometry>
-        <mesh filename="package://cura_description/meshes/fwl_1.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://cura_description/meshes/fwl.stl" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="black"/>
     </visual>
@@ -98,7 +98,7 @@
     <visual name="bwl_visual">
       <origin xyz="-0 0 0.02" rpy="-1.57079633 -0 3.14159265"/>
       <geometry>
-        <mesh filename="package://cura_description/meshes/bwl_1.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://cura_description/meshes/bwl.stl" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="black"/>
     </visual>
@@ -118,7 +118,7 @@
     <visual name="lidar_link_visual">
       <origin xyz="-0 0 0" rpy="0 -0 3.14159265"/>
       <geometry>
-        <mesh filename="package://cura_description/meshes/lidar_link_1.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://cura_description/meshes/lidar_link.stl" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="black"/>
     </visual>
@@ -138,7 +138,7 @@
     <visual name="shoulder_visual">
       <origin xyz="-0.0195 0 -0.1595" rpy="-0 0 0"/>
       <geometry>
-        <mesh filename="package://cura_description/meshes/shoulder_1.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://cura_description/meshes/shoulder.stl" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="blue"/>
     </visual>
@@ -158,7 +158,7 @@
     <visual name="arm_visual">
       <origin xyz="0 0.17725 -0.03275" rpy="1.57079633 -0 0"/>
       <geometry>
-        <mesh filename="package://cura_description/meshes/arm_1.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://cura_description/meshes/arm.stl" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="green"/>
     </visual>
@@ -178,7 +178,7 @@
     <visual name="forearm_visual">
       <origin xyz="0.28275 -0.209125 0.016875" rpy="-1.57079633 0 0"/>
       <geometry>
-        <mesh filename="package://cura_description/meshes/forearm_1.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://cura_description/meshes/forearm.stl" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="blue"/>
     </visual>
@@ -198,7 +198,7 @@
     <visual name="hmi_link_visual">
       <origin xyz="-0 -0.225 -0.3955" rpy="0 -0 -1.57079633"/>
       <geometry>
-        <mesh filename="package://cura_description/meshes/hmi_link_1.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://cura_description/meshes/hmi_link.stl" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="yellow"/>
     </visual>
@@ -218,7 +218,7 @@
     <visual name="camera_link_visual">
       <origin xyz="0.254497475 0 -0.455604076" rpy="3.14159265 -3.14159265 3.14159265"/>
       <geometry>
-        <mesh filename="package://cura_description/meshes/camera_link_1.stl" scale="0.001 0.001 0.001"/>
+        <mesh filename="package://cura_description/meshes/camera_link.stl" scale="0.001 0.001 0.001"/>
       </geometry>
       <material name="red"/>
     </visual>
@@ -235,22 +235,22 @@
       <plugin>gz_ros2_control/GazeboSimSystem</plugin>
     </hardware>
     <joint name="fwr_joint">
-      <command_interface name="position"/>
+      <command_interface name="velocity"/>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
     </joint>
     <joint name="bwr_joint">
-      <command_interface name="position"/>
+      <command_interface name="velocity"/>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
     </joint>
     <joint name="fwl_joint">
-      <command_interface name="position"/>
+      <command_interface name="velocity"/>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
     </joint>
     <joint name="bwl_joint">
-      <command_interface name="position"/>
+      <command_interface name="velocity"/>
       <state_interface name="position"/>
       <state_interface name="velocity"/>
     </joint>

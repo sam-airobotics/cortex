@@ -13,7 +13,7 @@
     <color rgba="1.000000 0.00000 0.00000 1.000000"/>
   </material>
   <material name="yellow">
-    <color rgba="0.000000 1.00000 1.00000 1.000000"/>
+    <color rgba="1.000000 1.00000 0.00000 1.000000"/>
   </material>
   <material name="green">
     <color rgba="0.000000 1.00000 0.00000 1.000000"/>

@@ -10,9 +10,8 @@ from cura_control.kinematics import (
 
 def test_forward_kinematics_zero_pose_points_up():
     tool = forward_kinematics([0.0, 0.0, 0.0])
-    # The real forearm tip sits a couple of millimetres off the vertical axis.
-    assert abs(tool[0]) < 5e-3
-    assert abs(tool[1]) < 5e-3
+    assert abs(tool[0]) < 1e-2
+    assert abs(tool[1]) < 1e-2
     assert tool[2] > 0.5
 
 

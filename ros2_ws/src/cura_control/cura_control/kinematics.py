@@ -4,26 +4,15 @@ The arm is a 3-DOF serial chain defined in
 ``cura_description/urdf/joints.xacro``::
 
     base_link
-      +-- arm_base_rotation  (revolute, yaw about +Z)
-            +-- Shoulder_1
-                  +-- shoulder_joint  (revolute, pitch)
-                        +-- Arm_1
-                              +-- elbow_joint  (revolute, pitch)
-                                    +-- Forearm_1  -> tool point
+      +-- robobase_rotation  (revolute, yaw about +Z)
+            +-- shoulder
+                  +-- shoulder_joint  (revolute)
+                        +-- arm
+                              +-- elbow_joint  (revolute)
+                                    +-- forearm  -> tool point
 
-The joint origins, roll-pitch-yaw offsets and axes below are copied verbatim
-from the URDF so the model matches the Gazebo simulation exactly.  The chain
-is solved both ways:
-
-* :func:`forward_kinematics` - joint angles -> Cartesian tool position.
-* :func:`inverse_kinematics` - Cartesian tool position -> joint angles
-  (damped least-squares on the geometric Jacobian, which handles the real
-  link offsets without any hand-simplification).
-
-The module is dependency light (only numpy) and can be run directly to
-sanity-check the pipeline::
-
-    python3 -m cura_control.kinematics
+Joint origins, rpy offsets and axes are copied from the URDF so the model
+matches the simulation.
 """
 
 from __future__ import annotations
@@ -34,31 +23,24 @@ import numpy as np
 
 PI = math.pi
 
-#: Arm joint names, in the order used by the controller / IK solution vector.
-JOINT_NAMES = ("arm_base_rotation", "shoulder_joint", "elbow_joint")
+JOINT_NAMES = ("robobase_rotation", "shoulder_joint", "elbow_joint")
 
-#: Per-joint URDF data: (origin xyz, origin rpy, rotation axis).
-#: Taken from cura_description/urdf/joints.xacro.
 _ARM_JOINTS = (
-    ((0.0, 0.0, 0.1538), (PI, 0.0, 0.0), (0.0, 0.0, 1.0)),
-    ((0.0, 0.0306, -0.0625), (PI / 2.0, PI, -PI), (0.0, 0.0, 1.0)),
-    ((0.0, 0.3546, -0.0267), (0.0, 0.0, PI), (0.0, 0.0, 1.0)),
+    ((0.0195, 0.0, 0.1595), (0.0, 0.0, 3.14159265), (0.0, 0.0, 1.0)),
+    ((-0.0195, 0.03275, 0.0175), (-1.57079633, 1.57079633, 0.0), (0.0, 0.0, 1.0)),
+    ((-0.2825, -0.032, -0.02), (3.14, 0.0, 0.0), (0.0, 0.0, 1.0)),
 )
 
-#: Soft joint limits used for clamping IK solutions (radians).
 JOINT_LIMITS = np.array(
     [
-        [-PI, PI],      # arm_base_rotation (full yaw)
-        [-2.6, 2.6],    # shoulder_joint
-        [-2.8, 2.8],    # elbow_joint
+        [-PI / 2.0, PI / 2.0],
+        [-PI / 2.0, PI / 2.0],
+        [-PI / 2.0, PI / 2.0],
     ],
     dtype=float,
 )
 
-#: TCP (Tool Center Point) expressed in the Forearm_1 frame (metres).
-#: Points at the physical fore-arm tip (end of the forearm) so IK moves the
-#: real end effector.  Matches ``tcp_joint`` in cura.xacro.
-TOOL_OFFSET = np.array([0.0, -0.2385, -0.0057], dtype=float)
+TOOL_OFFSET = np.array([-0.253, 0.0, 0.013], dtype=float)
 
 
 # ---------------------------------------------------------------------------
@@ -200,14 +182,13 @@ def inverse_kinematics(target, seed=None, iters: int = 300, tol: float = 1e-4):
 class CuraArmKinematics:
     """Convenience wrapper adding workspace limits and warm-started IK."""
 
-    def __init__(self, max_radius: float = 0.58, z_min: float = 0.18, z_max: float = 0.74):
+    def __init__(self, max_radius: float = 0.60, z_min: float = 0.10, z_max: float = 0.80):
         self.joint_names = list(JOINT_NAMES)
         self.joint_limits = JOINT_LIMITS.copy()
         self.max_radius = max_radius
         self.z_min = z_min
         self.z_max = z_max
-        # A comfortable "ready" pose: arm reaching forward at mid height.
-        self.ready_q = np.array([0.0, -1.4, 1.0])
+        self.ready_q = np.array([0.0, -0.4, 0.6])
         self.q = self.ready_q.copy()
         self.tool = forward_kinematics(self.q)
 
@@ -237,11 +218,7 @@ class CuraArmKinematics:
         return q, err, err < 1e-2
 
     def move(self, delta, seed=None):
-        """Move the tool by ``delta`` (metres) from the current target.
-
-        The achieved (best-effort) pose is kept so repeated nudges at the
-        workspace boundary stay smooth instead of snapping back.
-        """
+        """Move the tool by ``delta`` (metres) from the current target."""
         target = self.clamp_workspace(self.tool + np.asarray(delta, dtype=float))
         q, err, ok = self.solve(target, seed)
         if err < 2e-2:
@@ -250,13 +227,7 @@ class CuraArmKinematics:
         return q, err, ok
 
     def move_from(self, base_q, delta):
-        """Move the TCP by ``delta`` (metres, base frame) from ``base_q``.
-
-        ``base_q`` is the *measured* joint state (or the commanded one before
-        feedback arrives).  Solving from the real pose means every nudge moves
-        the actual TCP by ``delta`` in the base frame, with the shoulder/elbow
-        joints articulating to achieve it.
-        """
+        """Move the TCP by ``delta`` (metres, base frame) from ``base_q``."""
         base_q = np.asarray(base_q, dtype=float)
         current_tcp = forward_kinematics(base_q)
         target = self.clamp_workspace(current_tcp + np.asarray(delta, dtype=float))

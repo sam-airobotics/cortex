@@ -74,10 +74,17 @@ def generate_launch_description():
         output="screen",
     )
 
+    controllers = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            PathJoinSubstitution([share, "launch", "controllers.launch.py"])
+        )
+    )
+
     return LaunchDescription([
         gz_resource_path,
         gazebo,
         rsp,
         spawn,
         bridge,
+        controllers,
     ])

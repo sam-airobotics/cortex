@@ -49,7 +49,7 @@ This provides the foundation for developing a larger hospital-assistance and hum
 
 | Cura in RViz | Cura in Gazebo |
 |:---:|:---:|
-| ![](assets/images/cura_rviz.png) | ![](assets/images/cura_gazebo.png) |
+| ![](assets/images/robot/cura_rviz.png) | ![](assets/images/robot/cura_gazebo.png) |
 
 </div>
 
@@ -59,15 +59,15 @@ Cura uses a four-wheel differential-drive configuration with:
 
 - `base_footprint`
 - `base_link`
-- Front-left and front-right wheels
-- Rear-left and rear-right wheels
-- LiDAR
-- RGB camera
-- IMU
-- HMI module
-- Storage module
-- Transparent sanitation tank
-- Ultrasonic humidifier
+-  Front-left and front-right wheels
+-  Rear-left and rear-right wheels
+-  LiDAR
+-  RGB camera
+-  IMU
+-  HMI module
+-  Storage module
+-  Transparent sanitation tank
+-  Ultrasonic humidifier
 
 The robot geometry is defined using **Xacro/URDF**, with visual and collision meshes stored as STL files.
 

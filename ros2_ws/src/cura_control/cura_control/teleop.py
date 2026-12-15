@@ -9,8 +9,11 @@ Mobile base (``geometry_msgs/TwistStamped`` on ``/cmd_vel`` for
     a  turn left        d  turn right
 
 Manipulator (moves the TCP at the end of the forearm in Cartesian space; the
-shoulder and forearm follow via inverse kinematics, commands sent to
-``/arm_position_controller/commands``)::
+shoulder and forearm follow via inverse kinematics).  Commands are published
+to both ``/arm_position_controller/commands`` (active position controller) and
+``/arm_trajectory_controller/joint_trajectory`` (loaded, inactive joint
+trajectory controller that can be activated with ``ros2 control
+switch_controllers``)::
 
     i  forward (+X)     k  backward (-X)
     j  left    (+Y)     l  right    (-Y)
@@ -38,10 +41,12 @@ import tty
 import numpy as np
 import rclpy
 from geometry_msgs.msg import TwistStamped
+from rclpy.duration import Duration
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from sensor_msgs.msg import JointState
 from std_msgs.msg import Float64MultiArray
+from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 
 from .kinematics import CuraArmKinematics
 
@@ -77,6 +82,10 @@ class CuraTeleop(Node):
         self.declare_parameter(
             "arm_command_topic", "/arm_position_controller/commands"
         )
+        self.declare_parameter(
+            "arm_trajectory_topic", "/arm_trajectory_controller/joint_trajectory"
+        )
+        self.declare_parameter("arm_trajectory_duration", 0.05)
         self.declare_parameter("joint_states_topic", "/joint_states")
 
         self.base_speed = self.get_parameter("base_speed").value
@@ -90,6 +99,14 @@ class CuraTeleop(Node):
         )
         self.arm_pub = self.create_publisher(
             Float64MultiArray, self.get_parameter("arm_command_topic").value, 10
+        )
+        self.arm_traj_pub = self.create_publisher(
+            JointTrajectory,
+            self.get_parameter("arm_trajectory_topic").value,
+            10,
+        )
+        self.trajectory_duration = Duration(
+            seconds=float(self.get_parameter("arm_trajectory_duration").value)
         )
         self.create_subscription(
             JointState,
@@ -239,9 +256,19 @@ class CuraTeleop(Node):
         twist.twist.angular.z = self.angular
         self.cmd_vel_pub.publish(twist)
 
+        positions = [float(v) for v in self.q_cmd]
         arm_msg = Float64MultiArray()
-        arm_msg.data = [float(v) for v in self.q_cmd]
+        arm_msg.data = positions
         self.arm_pub.publish(arm_msg)
+
+        traj = JointTrajectory()
+        traj.header.stamp = self.get_clock().now().to_msg()
+        traj.joint_names = self.joint_names
+        point = JointTrajectoryPoint()
+        point.positions = positions
+        point.time_from_start = self.trajectory_duration.to_msg()
+        traj.points = [point]
+        self.arm_traj_pub.publish(traj)
 
     def _stop_base(self) -> None:
         try:
