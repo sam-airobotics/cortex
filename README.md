@@ -169,14 +169,14 @@ Cura is simulated inside a custom hospital ward environment.
 
 <div align="center">
 
-![](assets/images/cura_world.png)
+![](assets/images/world/hospital-world1.png)
 
 </div>
 
 The world is defined in:
 
 ```text
-cura_description/hospital_ward/hospital_ward.sdf
+cura_description/worlds/hospital.world
 ```
 
 The environment contains separate meshes for:
