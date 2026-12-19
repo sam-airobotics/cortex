@@ -51,10 +51,13 @@ from trajectory_msgs.msg import JointTrajectory, JointTrajectoryPoint
 from .kinematics import CuraArmKinematics
 
 BASE_KEYMAP = {
-    "w": (1.0, 0.0),
-    "s": (-1.0, 0.0),
-    "a": (0.0, 1.0),
-    "d": (0.0, -1.0),
+    "w": 1.0,
+    "s": -1.0,
+}
+
+TURN_KEYMAP = {
+    "a": 1.0,
+    "d": -1.0,
 }
 
 ARM_KEYMAP = {
@@ -183,9 +186,12 @@ class CuraTeleop(Node):
     def _process_key(self, key: str) -> bool:
         """Handle one keypress.  Returns False to request shutdown."""
         if key in BASE_KEYMAP:
-            lin, ang = BASE_KEYMAP[key]
-            self.linear = lin * self.base_speed
-            self.angular = ang * self.turn_speed
+            self.linear = BASE_KEYMAP[key] * self.base_speed
+            self.angular = 0.0
+            self._last_base_key = time.monotonic()
+        elif key in TURN_KEYMAP:
+            self.linear = 0.0
+            self.angular = TURN_KEYMAP[key] * self.turn_speed
             self._last_base_key = time.monotonic()
         elif key in ARM_KEYMAP:
             delta = np.array(ARM_KEYMAP[key], dtype=float) * self.arm_step

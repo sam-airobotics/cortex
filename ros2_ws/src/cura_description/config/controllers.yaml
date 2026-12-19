@@ -22,8 +22,11 @@ diff_drive_controller:
     right_wheel_names: [fwr_joint, bwr_joint]
     wheel_separation: 0.3182
     wheel_radius: 0.055
+    wheel_separation_multiplier: 1.0
+    left_wheel_radius_multiplier: 1.0
+    right_wheel_radius_multiplier: 1.0
     publish_rate: 50.0
-    base_frame_id: base_footprint
+    base_frame_id: base_link
     odom_frame_id: odom
     enable_odom_tf: true
     cmd_vel_timeout: 0.5

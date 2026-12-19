@@ -13,7 +13,12 @@ def generate_launch_description():
     pkg_share = get_package_share_directory("cura_description")
     pkg_parent_share = os.path.dirname(pkg_share)
     existing_gz_path = os.environ.get("GZ_SIM_RESOURCE_PATH", "")
-
+    rviz_file = PathJoinSubstitution([
+        FindPackageShare("cura_description"),
+        "rviz",
+        "cura.rviz",
+    ])
+    
     gz_resource_path_value = (
         f"{pkg_parent_share}:{existing_gz_path}"
         if existing_gz_path
@@ -34,14 +39,8 @@ def generate_launch_description():
             ])
         )
     )
-
-    rviz = Node(
-        package="rviz2",
-        executable="rviz2",
-        output="screen",
-        arguments=["-d", os.path.join(pkg_share, "config", "gazebo_sim.rviz")],
-        parameters=[{"use_sim_time": True}],
-    )
+    
+    rviz = Node(package="rviz2", executable="rviz2", output="screen", arguments=["-d", rviz_file])
 
     return LaunchDescription([
         set_gz_resource_path,

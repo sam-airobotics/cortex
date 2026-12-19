@@ -5,14 +5,14 @@
     <parent link="base_link"/>
     <child link="fwr"/>
     <origin xyz="0.205 -0.1591 -0.0425" rpy="-1.57079633 -3.14159265 3.14159265"/>
-    <axis xyz="0 0 1"/>
+    <axis xyz="0 0 -1"/>
   </joint>
 
   <joint name="bwr_joint" type="continuous">
     <parent link="base_link"/>
     <child link="bwr"/>
     <origin xyz="-0.205 -0.1591 -0.0425" rpy="-1.57079633 -3.14159265 3.14159265"/>
-    <axis xyz="0 0 1"/>
+    <axis xyz="0 0 -1"/>
   </joint>
 
   <joint name="fwl_joint" type="continuous">
