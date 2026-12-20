@@ -1,0 +1,20 @@
+digraph G {
+"base_link" -> "bwl"[label=" Broadcaster: default_authority\nAverage rate: 20.197\nBuffer length: 4.06\nMost recent transform: 27.91\nOldest transform: 23.85\n"];
+"odom" -> "base_link"[label=" Broadcaster: default_authority\nAverage rate: 49.754\nBuffer length: 4.06\nMost recent transform: 27.92\nOldest transform: 23.86\n"];
+"base_link" -> "bwr"[label=" Broadcaster: default_authority\nAverage rate: 20.197\nBuffer length: 4.06\nMost recent transform: 27.91\nOldest transform: 23.85\n"];
+"arm" -> "forearm"[label=" Broadcaster: default_authority\nAverage rate: 20.197\nBuffer length: 4.06\nMost recent transform: 27.91\nOldest transform: 23.85\n"];
+"shoulder" -> "arm"[label=" Broadcaster: default_authority\nAverage rate: 20.197\nBuffer length: 4.06\nMost recent transform: 27.91\nOldest transform: 23.85\n"];
+"base_link" -> "fwl"[label=" Broadcaster: default_authority\nAverage rate: 20.197\nBuffer length: 4.06\nMost recent transform: 27.91\nOldest transform: 23.85\n"];
+"base_link" -> "fwr"[label=" Broadcaster: default_authority\nAverage rate: 20.197\nBuffer length: 4.06\nMost recent transform: 27.91\nOldest transform: 23.85\n"];
+"base_link" -> "shoulder"[label=" Broadcaster: default_authority\nAverage rate: 20.197\nBuffer length: 4.06\nMost recent transform: 27.91\nOldest transform: 23.85\n"];
+"map" -> "odom"[label=" Broadcaster: default_authority\nAverage rate: 10.244\nBuffer length: 4.1\nMost recent transform: 28.1\nOldest transform: 24.0\n"];
+"base_link" -> "base_footprint"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"hmi_link" -> "camera_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "hmi_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "imu_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "lidar_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1797710870.3480887"[ shape=plaintext ] ;
+}->"map";
+}

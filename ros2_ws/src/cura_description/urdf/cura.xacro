@@ -4,10 +4,10 @@
   <xacro:include filename="$(find cura_description)/urdf/gazebo.xacro"/>
 
   <link name="base_footprint"/>
-  <joint name="base_footprint_joint" type="fixed">
+  <joint name="base_joint" type="fixed">
     <origin xyz="0 0 0" rpy="0 0 0"/>
-    <parent link="base_link"/>
-    <child link="base_footprint"/>
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
   </joint>
   <link name="base_link">
     <inertial>
@@ -128,6 +128,13 @@
         <cylinder radius="0.037" length="0.041"/>
       </geometry>
     </collision>
+  </link>
+  <link name="imu_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.01"/>
+      <inertia ixx="1e-6" iyy="1e-6" izz="1e-6" ixy="0" iyz="0" ixz="0"/>
+    </inertial>
   </link>
   <link name="shoulder">
     <inertial>
